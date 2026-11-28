@@ -47,16 +47,37 @@ if (-not (Test-Path $VBoxManage)) {
     catch { $ver = (Invoke-WebRequest "$base/LATEST.TXT" -UseBasicParsing).Content.Trim() }
     $index = (Invoke-WebRequest "$base/$ver/" -UseBasicParsing).Content
     $exe = [regex]::Match($index, 'VirtualBox-[0-9.]+-[0-9]+-Win\.exe').Value
-    $setup = Join-Path $Here $exe
+    $setup = Join-Path $env:TEMP $exe
     Invoke-WebRequest "$base/$ver/$exe" -OutFile $setup -UseBasicParsing
-    Say "Устанавливаю VirtualBox $ver в $VBoxDir (подтвердите, если Windows спросит)..."
-    Start-Process -FilePath $setup -ArgumentList "--silent --ignore-reboot --msiparams INSTALLDIR=`"$VBoxDir\`"" -Wait
-    Remove-Item $setup -Force
+
+    # VirtualBox 7.x требует Microsoft Visual C++ Redistributable (x64)
+    Say 'Ставлю Microsoft Visual C++ Redistributable (нужен для VirtualBox)...'
+    $vc = Join-Path $env:TEMP 'vc_redist.x64.exe'
+    try {
+        Invoke-WebRequest 'https://aka.ms/vs/17/release/vc_redist.x64.exe' -OutFile $vc -UseBasicParsing
+        Start-Process -FilePath $vc -ArgumentList '/install /quiet /norestart' -Wait
+    } catch { Write-Host 'Не удалось скачать Visual C++ — пробую дальше.' -ForegroundColor DarkYellow }
+
+    Say "Устанавливаю VirtualBox $ver в $VBoxDir ..."
+    New-Item -ItemType Directory -Force -Path $VBoxDir | Out-Null
+    $log = Join-Path $Here 'virtualbox-install.log'
+    # путь БЕЗ обратного слеша в конце: иначе он «съедает» закрывающую кавычку
+    $msi = "INSTALLDIR=`"$VBoxDir`""
+    $p = Start-Process -FilePath $setup -ArgumentList @('--silent', '--ignore-reboot', '--msiparams', $msi, '--logging', '--msi-log-file', "`"$log`"") -Wait -PassThru
+    Write-Host "Код завершения установщика: $($p.ExitCode)"
     $VBoxManage = Join-Path $VBoxDir 'VBoxManage.exe'
+    if (-not (Test-Path $VBoxManage)) { $VBoxManage = Join-Path $env:ProgramFiles 'Oracle\VirtualBox\VBoxManage.exe' }
     if (-not (Test-Path $VBoxManage)) {
-        $VBoxManage = Join-Path $env:ProgramFiles 'Oracle\VirtualBox\VBoxManage.exe'
+        # запасной путь: обычный установщик с окнами
+        Write-Host ''
+        Write-Host 'Тихая установка не получилась. Сейчас откроется обычный установщик VirtualBox.' -ForegroundColor Yellow
+        Write-Host "На шаге выбора папки укажите: $VBoxDir  (или оставьте как есть), дальше — «Next/Yes/Install»." -ForegroundColor Yellow
+        Start-Process -FilePath $setup -Wait
+        $VBoxManage = Join-Path $VBoxDir 'VBoxManage.exe'
+        if (-not (Test-Path $VBoxManage)) { $VBoxManage = Join-Path $env:ProgramFiles 'Oracle\VirtualBox\VBoxManage.exe' }
     }
-    if (-not (Test-Path $VBoxManage)) { Write-Host 'Не удалось установить VirtualBox.' -ForegroundColor Red; Read-Host 'Нажмите Enter'; exit 1 }
+    Remove-Item $setup -Force -ErrorAction SilentlyContinue
+    if (-not (Test-Path $VBoxManage)) { Write-Host "Не удалось установить VirtualBox. Пришлите файл $log (если он есть) или скриншот." -ForegroundColor Red; Read-Host 'Нажмите Enter'; exit 1 }
 }
 function VBM { & $VBoxManage @args; if ($LASTEXITCODE -ne 0) { throw "VBoxManage $args" } }
 
