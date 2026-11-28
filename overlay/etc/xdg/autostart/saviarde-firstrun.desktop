@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=SAVIARDE first run
+Exec=saviarde-firstrun
+OnlyShowIn=XFCE;
+NoDisplay=true

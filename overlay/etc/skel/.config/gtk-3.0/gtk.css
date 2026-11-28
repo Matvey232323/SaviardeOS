@@ -1,0 +1,49 @@
+/* SAVIARDE — дополнения к теме: «Пуск» по центру в стиле Saviarde-Cursor */
+#whiskermenu-window {
+  background-color: rgba(28, 28, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+}
+#whiskermenu-window > box, #whiskermenu-window stack, #whiskermenu-window scrolledwindow,
+#whiskermenu-window viewport, #whiskermenu-window iconview, #whiskermenu-window treeview {
+  background-color: transparent;
+}
+#whiskermenu-window entry {
+  min-height: 32px;
+  margin: 10px 14px 6px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ECE8E1;
+  box-shadow: none;
+}
+#whiskermenu-window entry:focus { border-color: rgba(217, 163, 92, 0.7); }
+#whiskermenu-window iconview { padding: 6px 10px; }
+#whiskermenu-window iconview:hover { background-color: rgba(255, 255, 255, 0.07); border-radius: 10px; }
+#whiskermenu-window iconview:selected { background-color: rgba(217, 163, 92, 0.22); color: #F2EFEA; border-radius: 10px; }
+#whiskermenu-window button { border-radius: 8px; border: none; background: transparent; box-shadow: none; padding: 4px 8px; }
+#whiskermenu-window button:hover { background-color: rgba(255, 255, 255, 0.08); }
+#whiskermenu-window button:checked { background-color: rgba(255, 255, 255, 0.12); }
+#whiskermenu-window label { color: #E8E4DD; }
+
+/* верхняя строка меню */
+.xfce4-panel .tasklist button, .xfce4-panel button { border-radius: 6px; }
+.xfce4-panel label { font-weight: 500; }
+
+/* рабочий стол: компактная сетка значков */
+XfdesktopIconView {
+  -XfdesktopIconView-cell-spacing: 0;
+  -XfdesktopIconView-cell-padding: 2;
+  -XfdesktopIconView-cell-text-width-proportion: 2.0;
+  -XfdesktopIconView-label-alpha: 0;
+  font-size: 9.5pt;
+}
+/* лёгкая тень под подписями значков: читаемо на любых обоях */
+XfdesktopIconView.label, XfdesktopIconView .label, XfdesktopIconView {
+  color: #F6F2EB;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 0, 0, 0.55);
+}
+XfdesktopIconView.label:selected, XfdesktopIconView .label:selected { text-shadow: none; }
+/* верхняя строка полупрозрачна — едва заметная тень у текста */
+.xfce4-panel label { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); }
+

@@ -1,0 +1,18 @@
+[net/launchpad/plank/docks/dock1]
+theme='Saviarde'
+icon-size=44
+zoom-enabled=true
+zoom-percent=150
+hide-mode='intelligent'
+hide-delay=300
+unhide-delay=0
+position='bottom'
+alignment='center'
+items-alignment='center'
+offset=0
+pressure-reveal=false
+show-dock-item=false
+lock-items=false
+current-workspace-only=false
+monitor=''
+dock-items=['saviarde-launchpad.dockitem', 'thunar.dockitem', 'firefox.dockitem', 'org.gnome.Software.dockitem', 'libreoffice-writer.dockitem', 'org.xfce.mousepad.dockitem', 'xfce-settings-manager.dockitem', 'xfce4-terminal.dockitem', 'trash.dockitem']

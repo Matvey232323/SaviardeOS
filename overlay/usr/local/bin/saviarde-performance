@@ -1,0 +1,88 @@
+#!/usr/bin/python3
+# SAVIARDE — «Эффекты и звук»: режим производительности и звук при входе.
+import os, subprocess, gi
+gi.require_version('Gtk', '3.0')
+from gi.repository import Gtk
+
+CFG = os.path.join(os.environ.get('XDG_CONFIG_HOME', os.path.expanduser('~/.config')), 'saviarde')
+FLAG = os.path.join(CFG, 'performance-mode')
+SOUND_OFF = os.path.join(CFG, 'startup-sound-off')
+SOUND_FILE = '/usr/share/sounds/saviarde/startup.mp3'
+
+def panel_alpha(a):
+    subprocess.run(['xfconf-query', '-c', 'xfce4-panel', '-p', '/panels/panel-1/background-rgba', '-n',
+                    '-t', 'double', '-t', 'double', '-t', 'double', '-t', 'double',
+                    '-s', '0.109804', '-s', '0.109804', '-s', '0.109804', '-s', str(a)])
+
+def apply_perf(perf):
+    os.makedirs(CFG, exist_ok=True)
+    if perf:
+        open(FLAG, 'w').close()
+        subprocess.run(['pkill', '-x', 'picom'])
+        subprocess.run(['pkill', '-x', 'plank'])
+        subprocess.Popen(['plank'], start_new_session=True)
+        subprocess.run(['xfconf-query', '-c', 'xfwm4', '-p', '/general/use_compositing', '-n', '-t', 'bool', '-s', 'false'])
+        panel_alpha(1)
+    else:
+        if os.path.exists(FLAG):
+            os.remove(FLAG)
+        panel_alpha(0.92)
+        subprocess.Popen(['saviarde-compositor'], start_new_session=True)
+
+def set_sound(on):
+    os.makedirs(CFG, exist_ok=True)
+    if on:
+        if os.path.exists(SOUND_OFF):
+            os.remove(SOUND_OFF)
+    else:
+        open(SOUND_OFF, 'w').close()
+
+def play():
+    if os.path.exists(SOUND_FILE):
+        subprocess.Popen(['pw-play', SOUND_FILE], start_new_session=True)
+
+def row(title, desc, widget):
+    box = Gtk.Box(spacing=16)
+    txt = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+    l1 = Gtk.Label(xalign=0); l1.set_markup(f'<b>{title}</b>')
+    l2 = Gtk.Label(xalign=0, wrap=True, max_width_chars=46); l2.set_text(desc)
+    l2.get_style_context().add_class('dim-label')
+    txt.pack_start(l1, False, False, 0); txt.pack_start(l2, False, False, 0)
+    box.pack_start(txt, True, True, 0); box.pack_end(widget, False, False, 0)
+    frame = Gtk.Frame(); inner = Gtk.Box(margin=16); inner.add(box); frame.add(inner)
+    return frame
+
+class Win(Gtk.Window):
+    def __init__(self):
+        super().__init__(title='Эффекты и звук')
+        self.set_default_size(560, -1); self.set_resizable(False)
+        self.set_icon_name('desktop-effects')
+        self.set_position(Gtk.WindowPosition.CENTER)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, margin=24)
+        self.add(box)
+        title = Gtk.Label(xalign=0); title.set_markup('<span size="x-large" weight="bold">Эффекты и звук</span>')
+        box.pack_start(title, False, False, 0)
+
+        sw = Gtk.Switch(valign=Gtk.Align.CENTER)
+        sw.set_active(os.path.exists(FLAG))
+        sw.connect('notify::active', lambda s, _p: apply_perf(s.get_active()))
+        box.pack_start(row('Режим производительности',
+                           'Отключает анимации, тени, скругления и прозрачность. '
+                           'Система станет отзывчивее на слабом ноутбуке.', sw), False, False, 0)
+
+        sbox = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
+        btn = Gtk.Button.new_from_icon_name('media-playback-start-symbolic', Gtk.IconSize.BUTTON)
+        btn.set_tooltip_text('Прослушать')
+        btn.connect('clicked', lambda *_: play())
+        ssw = Gtk.Switch(valign=Gtk.Align.CENTER)
+        ssw.set_active(not os.path.exists(SOUND_OFF))
+        ssw.connect('notify::active', lambda s, _p: set_sound(s.get_active()))
+        sbox.pack_start(btn, False, False, 0); sbox.pack_start(ssw, False, False, 0)
+        box.pack_start(row('Звук запуска', 'Мелодия SAVIARDE, когда появляется рабочий стол.', sbox), False, False, 0)
+
+        close = Gtk.Button(label='Закрыть', halign=Gtk.Align.END)
+        close.connect('clicked', lambda *_: Gtk.main_quit())
+        box.pack_end(close, False, False, 0)
+        self.connect('destroy', Gtk.main_quit)
+
+w = Win(); w.show_all(); Gtk.main()

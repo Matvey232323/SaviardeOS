@@ -1,0 +1,6 @@
+# Qt-программы (Запись экрана, установщик) — в цветах GTK-темы
+export QT_QPA_PLATFORMTHEME=gtk3
+export QT_AUTO_SCREEN_SCALE_FACTOR=0
+# Firefox: аппаратное декодирование видео через VA-API (Intel i965)
+export MOZ_X11_EGL=1
+export LIBVA_DRIVER_NAME=i965

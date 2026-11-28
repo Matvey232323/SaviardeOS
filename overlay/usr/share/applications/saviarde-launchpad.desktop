@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=All Apps
+Name[ru]=Все приложения
+Name[uk]=Усі застосунки
+Comment[ru]=Меню «Пуск»: поиск и все программы
+Exec=xfce4-popup-whiskermenu -c
+Icon=view-app-grid
+Terminal=false
+NoDisplay=true

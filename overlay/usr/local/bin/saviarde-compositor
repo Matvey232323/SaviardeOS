@@ -1,0 +1,18 @@
+#!/bin/sh
+# Эффекты окон (picom) и Dock (Plank). Dock стартует ПОСЛЕ композитора,
+# иначе он рисует непрозрачный фон. В «Режиме производительности» эффекты выключены.
+FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/saviarde/performance-mode"
+CONF=/etc/saviarde/picom.conf
+pkill -x picom 2>/dev/null
+if [ ! -e "$FLAG" ]; then
+  # нет аппаратного OpenGL (виртуалка, nomodeset) — лёгкий xrender
+  if glxinfo -B 2>/dev/null | grep -qiE "llvmpipe|softpipe|software rasterizer" || grep -qw nomodeset /proc/cmdline; then
+    picom --backend xrender --config "$CONF" --no-vsync &
+  else
+    picom --config "$CONF" &
+  fi
+  # дождаться, пока композитор займёт экран (до 5 с)
+  i=0; while [ $i -lt 25 ]; do xprop -root _NET_SUPPORTING_WM_CHECK >/dev/null 2>&1 && pgrep -x picom >/dev/null && sleep 0.4 && break; sleep 0.2; i=$((i+1)); done
+fi
+pkill -x plank 2>/dev/null; sleep 0.2
+exec plank

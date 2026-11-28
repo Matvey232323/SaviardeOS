@@ -1,0 +1,22 @@
+#!/bin/sh
+# Звук запуска SAVIARDE: один раз за вход, когда рабочий стол уже на экране.
+# Файл: /usr/share/sounds/saviarde/startup.mp3 (оригинал автора, без изменений).
+# Выключить: создать ~/.config/saviarde/startup-sound-off (или переключатель в «Параметрах»).
+F=/usr/share/sounds/saviarde/startup.mp3
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}/saviarde"
+[ -e "$CFG/startup-sound-off" ] && exit 0
+[ -f "$F" ] || exit 0
+# только один раз за сеанс (защита от повторного запуска)
+LOCK="${XDG_RUNTIME_DIR:-/tmp}/saviarde-startup-sound.done"
+[ -e "$LOCK" ] && exit 0
+: > "$LOCK"
+# ждём рабочий стол и панель (до 25 с)
+i=0; while [ $i -lt 50 ]; do pgrep -u "$(id -u)" -x xfdesktop >/dev/null && pgrep -u "$(id -u)" -x xfce4-panel >/dev/null && break; sleep 0.5; i=$((i+1)); done
+# ждём настоящее звуковое устройство, а не «холостой выход» (до 15 с)
+has_sink() {
+  LC_ALL=C wpctl status 2>/dev/null | sed -n '/Sinks:/,/Sink endpoints:/p' \
+    | grep -E '[0-9]+\. ' | grep -vq 'Dummy Output'
+}
+i=0; while [ $i -lt 30 ]; do has_sink && break; sleep 0.5; i=$((i+1)); done
+sleep 0.6
+exec nice -n 5 pw-play "$F"

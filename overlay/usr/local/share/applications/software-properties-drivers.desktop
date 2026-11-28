@@ -1,0 +1,15 @@
+[Desktop Entry]
+Keywords=Drivers;
+Exec=/usr/bin/software-properties-gtk --open-tab=4
+Icon=jockey
+Terminal=false
+Type=Application
+NotShowIn=KDE;
+Categories=X-XFCE;GTK;Settings;HardwareSettings
+X-AppStream-Ignore=true
+Name=Additional Drivers
+Comment=Configure third-party and proprietary drivers
+Name[ru]=Дополнительные драйверы
+Name[uk]=Додаткові драйвери
+X-GNOME-FullName[ru]=Дополнительные драйверы
+X-GNOME-FullName=Additional Drivers

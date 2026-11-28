@@ -1,0 +1,31 @@
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+gtk-theme='Saviarde-Dark'
+icon-theme='Saviarde'
+cursor-theme='Saviarde-Cursor'
+cursor-size=24
+font-name='Geist 10'
+document-font-name='Geist 10'
+monospace-font-name='Geist Mono 10'
+clock-format='24h'
+enable-animations=true
+
+[org.gnome.desktop.wm.preferences]
+button-layout='appmenu:minimize,maximize,close'
+
+[org.gnome.software]
+packaging-format-preference=['flatpak', 'deb']
+download-updates=false
+show-ratings=true
+
+[org.gnome.Calculator]
+show-thousands=true
+
+[org.xfce.mousepad.preferences.view]
+color-scheme='oblivion'
+font-name='Geist Mono 11'
+show-line-numbers=true
+highlight-current-line=true
+
+[org.xfce.mousepad.preferences.window]
+statusbar-visible=true

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Effects & Sound
+Name[ru]=Эффекты и звук
+Name[uk]=Ефекти та звук
+Comment=Turn visual effects on or off
+Comment[ru]=Режим производительности и звук при входе
+Exec=saviarde-performance
+Icon=desktop-effects
+Categories=Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;
+OnlyShowIn=XFCE;
+StartupNotify=true

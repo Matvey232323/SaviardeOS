@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=This PC
+Name[ru]=Этот компьютер
+Name[uk]=Цей комп'ютер
+Comment=Disks, drives and devices
+Comment[ru]=Диски, флешки, телефоны и сеть
+Exec=thunar computer:///
+Icon=computer
+Terminal=false
+Categories=System;FileManager;
+StartupNotify=true

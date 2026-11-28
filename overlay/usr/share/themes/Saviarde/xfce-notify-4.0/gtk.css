@@ -1,0 +1,18 @@
+/* SAVIARDE — уведомления */
+#XfceNotifyWindow {
+  background-color: rgba(36, 36, 35, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  color: #ECE8E1;
+  padding: 4px;
+}
+#XfceNotifyWindow:hover { border-color: rgba(217, 163, 92, 0.6); }
+#XfceNotifyWindow label#summary { font-weight: 600; font-size: 1.02em; color: #F2EFEA; }
+#XfceNotifyWindow label#body { color: rgba(236, 232, 225, 0.75); }
+#XfceNotifyWindow button {
+  background: rgba(255, 255, 255, 0.06); color: #ECE8E1; border: none;
+  border-radius: 6px; padding: 4px 10px; box-shadow: none; text-shadow: none;
+}
+#XfceNotifyWindow button:hover { background: #D9A35C; color: #161616; }
+#XfceNotifyWindow progressbar trough { background: rgba(255,255,255,0.1); border-radius: 3px; min-height: 4px; }
+#XfceNotifyWindow progressbar progress { background: #D9A35C; border-radius: 3px; min-height: 4px; }

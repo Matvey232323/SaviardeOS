@@ -1,0 +1,18 @@
+[Desktop Entry]
+Name=Software Sources
+GenericName=Software & Updates
+Comment=Configure the sources for installable software and updates
+Keywords=Drivers;Repositories;Repository;PPA;
+Exec=software-properties-gtk
+Icon=software-properties
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Categories=GNOME;GTK;Settings;X-GNOME-SystemSettings;X-GNOME-Settings-Panel;X-Unity-Settings-Panel;
+X-GNOME-Settings-Panel=software-properties
+X-Unity-Settings-Panel=software-properties
+MimeType=text/x-apt-sources-list;
+Name[ru]=Источники обновлений
+Name[uk]=Джерела оновлень
+X-GNOME-FullName[ru]=Источники обновлений
+X-GNOME-FullName=Software Sources

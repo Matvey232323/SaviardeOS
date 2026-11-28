@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Software Update
+GenericName=Software Updates
+Comment=Show and install available updates
+Exec=/usr/bin/update-manager
+Icon=system-software-update
+Terminal=false
+Type=Application
+Categories=System;Settings;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;
+X-Unity-IconBackgroundColor=#4c9e39
+Name[ru]=Центр обновлений
+Name[uk]=Центр оновлень
+X-GNOME-FullName[ru]=Центр обновлений
+X-GNOME-FullName=Software Update

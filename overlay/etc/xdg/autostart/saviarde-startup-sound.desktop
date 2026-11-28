@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SAVIARDE startup sound
+Name[ru]=Звук входа SAVIARDE
+Exec=saviarde-startup-sound
+OnlyShowIn=XFCE;
+NoDisplay=true

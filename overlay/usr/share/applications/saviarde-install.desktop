@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Install SAVIARDE
+Name[ru]=Установить SAVIARDE
+Name[uk]=Встановити SAVIARDE
+Comment=Install the system to a disk
+Comment[ru]=Установить систему на диск
+Exec=saviarde-install
+Icon=saviarde-install
+Terminal=false
+Categories=System;
+StartupNotify=true

@@ -1,0 +1,27 @@
+#!/bin/bash
+# Первый вход пользователя: значки на рабочем столе и знакомство с системой.
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}/saviarde"
+mkdir -p "$CFG"
+LIVE=0; grep -qw "boot=casper" /proc/cmdline && LIVE=1
+
+trust() {  # xfdesktop 4.18 доверяет ярлыку, если совпадает контрольная сумма
+  chmod +x "$1"
+  gio set -t string "$1" metadata::xfce-exe-checksum "$(sha256sum "$1" | cut -d' ' -f1)" 2>/dev/null
+}
+
+if [ ! -e "$CFG/desktop-done" ]; then
+  xdg-user-dirs-update
+  DESK="$(xdg-user-dir DESKTOP)"; DOCS="$(xdg-user-dir DOCUMENTS)"
+  mkdir -p "$DESK" "$DOCS"
+  sleep 2   # дождаться gvfs (метаданные)
+  # xfdesktop показывает новые значки в обратном порядке создания:
+  # итог — Корзина, Этот компьютер, Документы, Установить
+  if [ $LIVE = 1 ]; then
+    cp /usr/share/applications/saviarde-install.desktop "$DESK/saviarde-install.desktop"; trust "$DESK/saviarde-install.desktop"
+    sleep 0.5
+  fi
+  [ -e "$DESK/$(basename "$DOCS")" ] || ln -s "$DOCS" "$DESK/$(basename "$DOCS")"
+  sleep 0.5
+  cp /usr/share/applications/saviarde-computer.desktop "$DESK/saviarde-computer.desktop"; trust "$DESK/saviarde-computer.desktop"
+  touch "$CFG/desktop-done"
+fi

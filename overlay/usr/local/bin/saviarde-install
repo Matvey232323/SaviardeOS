@@ -1,0 +1,28 @@
+#!/bin/bash
+# Запуск установщика: сначала проверка дисков (SMART), предупреждение о сбойных.
+set -u
+WARN=""
+for d in /sys/block/sd* /sys/block/nvme* /sys/block/vd*; do
+  [ -e "$d" ] || continue
+  n=$(basename "$d"); dev=/dev/$n
+  [ "$(cat $d/removable 2>/dev/null)" = "1" ] && continue
+  model=$(cat $d/device/model 2>/dev/null | xargs)
+  size=$(( $(cat $d/size) * 512 / 1000000000 ))
+  out=$(sudo -n smartctl -H -A "$dev" 2>/dev/null)
+  bad=""
+  echo "$out" | grep -qiE "FAILED|FAILING_NOW" && bad="SMART: диск неисправен"
+  for a in Reallocated_Sector_Ct Current_Pending_Sector Offline_Uncorrectable Reported_Uncorrect; do
+    v=$(echo "$out" | awk -v a="$a" '$2==a {print $10}' | head -1)
+    [ -n "$v" ] && [ "$v" != "0" ] && bad="${bad:+$bad, }$a = $v"
+  done
+  dmesg 2>/dev/null | grep -E "\b$n\b" | grep -qiE "I/O error|FPDMA QUEUED|revalidation failed" && bad="${bad:+$bad, }ошибки чтения в журнале"
+  [ -n "$bad" ] && WARN="$WARN\n• <b>$dev</b> — $model, ${size} ГБ: $bad"
+done
+if [ -n "$WARN" ]; then
+  zenity --question --width=520 --title="Внимание: диск с ошибками" \
+    --ok-label="Всё равно продолжить" --cancel-label="Отмена" \
+    --text="<big><b>Найдены диски с ошибками</b></big>\n$WARN\n\nСистема на таком диске будет работать нестабильно, а данные могут пропасть.\nЛучше установить SAVIARDE на <b>новый SSD</b>.\nДо замены диска можно пользоваться системой с флешки." || exit 0
+fi
+exec sudo --preserve-env=DISPLAY,XAUTHORITY,LANG,LANGUAGE,LC_ALL,QT_QPA_PLATFORMTHEME -H \
+  env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin XDG_RUNTIME_DIR=/tmp/calamares-runtime \
+  sh -c 'mkdir -p -m 700 /tmp/calamares-runtime; exec calamares -D6' >/tmp/calamares-session.log 2>&1

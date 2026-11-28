@@ -1,0 +1,11 @@
+# SAVIARDE: не ставить прошивки для серверного/чужого железа (экономия ~350 МБ)
+path-exclude=/usr/lib/firmware/nvidia/*
+path-exclude=/usr/lib/firmware/mellanox/*
+path-exclude=/usr/lib/firmware/mrvl/prestera/*
+path-exclude=/usr/lib/firmware/qcom/*
+path-exclude=/usr/lib/firmware/qed/*
+path-exclude=/usr/lib/firmware/netronome/*
+path-exclude=/usr/lib/firmware/dpaa2/*
+path-exclude=/usr/lib/firmware/cxgb4/*
+path-exclude=/usr/lib/firmware/bnx2x/*
+path-exclude=/usr/lib/firmware/liquidio/*

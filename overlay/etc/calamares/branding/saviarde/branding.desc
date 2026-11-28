@@ -1,0 +1,33 @@
+---
+componentName:  saviarde
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:   true
+windowExpanding:    normal
+windowSize: 960px,620px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+    productName:         "SAVIARDE"
+    shortProductName:    "SAVIARDE"
+    version:             "1.0"
+    shortVersion:        "1.0"
+    versionedName:       "SAVIARDE 1.0"
+    shortVersionedName:  "SAVIARDE 1.0"
+    bootloaderEntryName: "SAVIARDE"
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+    donateUrl:           ""
+images:
+    productIcon:         "icon.png"
+    productLogo:         "logo.png"
+    productWelcome:      "welcome.png"
+style:
+   SidebarBackground:        "#161616"
+   SidebarText:              "#ECE8E1"
+   SidebarTextCurrent:       "#161616"
+   SidebarBackgroundCurrent: "#D9A35C"
+slideshow:               "show.qml"
+slideshowAPI: 2

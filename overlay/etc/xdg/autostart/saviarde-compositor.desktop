@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SAVIARDE Compositor
+Name[ru]=Эффекты и Dock SAVIARDE
+Exec=saviarde-compositor
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-XFCE-Autostart-Override=true

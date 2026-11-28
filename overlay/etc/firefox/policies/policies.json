@@ -1,0 +1,25 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DontCheckDefaultBrowser": true,
+    "OverrideFirstRunPage": "",
+    "UserMessaging": { "WhatsNew": false, "ExtensionRecommendations": false, "FeatureRecommendations": false, "SkipOnboarding": true, "MoreFromMozilla": false },
+    "RequestedLocales": ["ru", "en-US"],
+    "Preferences": {
+      "intl.locale.requested": { "Value": "ru,en-US", "Status": "default" },
+      "media.ffmpeg.vaapi.enabled": { "Value": true, "Status": "default" },
+      "media.hardware-video-decoding.force-enabled": { "Value": true, "Status": "default" },
+      "dom.ipc.processCount": { "Value": 4, "Status": "default" },
+      "dom.ipc.processCount.webIsolated": { "Value": 2, "Status": "default" },
+      "browser.tabs.unloadOnLowMemory": { "Value": true, "Status": "default" },
+      "browser.sessionstore.interval": { "Value": 60000, "Status": "default" },
+      "browser.cache.disk.capacity": { "Value": 262144, "Status": "default" },
+      "extensions.activeThemeID": { "Value": "firefox-compact-dark@mozilla.org", "Status": "default" },
+      "layout.css.prefers-color-scheme.content-override": { "Value": 0, "Status": "default" },
+      "widget.gtk.overlay-scrollbars.enabled": { "Value": true, "Status": "default" },
+      "browser.toolbars.bookmarks.visibility": { "Value": "never", "Status": "default" },
+      "general.smoothScroll.msdPhysics.enabled": { "Value": true, "Status": "default" }
+    }
+  }
+}

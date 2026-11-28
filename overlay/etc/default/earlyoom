@@ -1,0 +1,2 @@
+# Закрыть самый «прожорливый» процесс до зависания (меньше 4% ОЗУ и 5% подкачки)
+EARLYOOM_ARGS="-m 4 -s 5 -r 0 --avoid '(^|/)(init|systemd|Xorg|xfwm4|xfce4-panel|xfce4-session|lightdm|picom)$' --prefer '(^|/)(Web Content|Isolated Web Co|firefox|soffice.bin)$' -n"
